@@ -1,202 +1,703 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Insurance Portal</title>
-
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial,sans-serif;
-        }
-
-        body{
-            background:#f4f4f4;
-        }
-
-        nav{
-            background:#003366;
-            color:white;
-            display:flex;
-            justify-content:space-between;
-            padding:20px;
-        }
-
-        nav ul{
-            list-style:none;
-            display:flex;
-        }
-
-        nav ul li{
-            margin-left:20px;
-        }
-
-        nav a{
-            color:white;
-            text-decoration:none;
-        }
-
-        .hero{
-            text-align:center;
-            padding:100px 20px;
-            background:#dcecff;
-        }
-
-        .hero h1{
-            font-size:45px;
-        }
-
-        .hero button{
-            padding:12px 25px;
-            margin-top:20px;
-            background:#003366;
-            color:white;
-            border:none;
-            cursor:pointer;
-        }
-
-        .plans{
-            text-align:center;
-            padding:50px;
-        }
-
-        .card{
-            display:inline-block;
-            width:250px;
-            background:white;
-            margin:15px;
-            padding:20px;
-            box-shadow:0 0 10px gray;
-        }
-
-        .claim{
-            padding:50px;
-            text-align:center;
-        }
-
-        form{
-            width:400px;
-            margin:auto;
-        }
-
-        input, textarea{
-            width:100%;
-            padding:10px;
-            margin:10px 0;
-        }
-
-        button{
-            padding:10px 20px;
-            background:#003366;
-            color:white;
-            border:none;
-            cursor:pointer;
-        }
-
-        footer{
-            background:#003366;
-            color:white;
-            text-align:center;
-            padding:20px;
-            margin-top:40px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, shrink-to-fit=yes">
+  <meta name="description" content="Premium Insurance Portal - Get quotes, compare policies, manage claims online.">
+  <meta name="theme-color" content="#0a1f44">
+  <meta name="keywords" content="insurance, health, life, car, bike, travel, business, premium calculator">
+  <title>InsurePro | Modern Insurance Portal</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- CSS Variables & Reset ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --primary: #0a1f44;
+      --primary-light: #1a3a6b;
+      --secondary: #2563eb;
+      --accent: #3b82f6;
+      --light-blue: #dbeafe;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --glass-bg: rgba(255,255,255,0.7);
+      --glass-border: rgba(255,255,255,0.4);
+      --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 25px rgba(0,0,0,0.08);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.1);
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.3s ease;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+    body.dark {
+      --primary: #f1f5f9;
+      --primary-light: #cbd5e1;
+      --white: #0f172a;
+      --gray-50: #1e293b;
+      --gray-100: #334155;
+      --gray-200: #475569;
+      --gray-600: #94a3b8;
+      --gray-800: #f1f5f9;
+      --glass-bg: rgba(15,23,42,0.75);
+      --glass-border: rgba(255,255,255,0.15);
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.5;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--gray-100);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--secondary);
+      border-radius: 10px;
+    }
+    /* Progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), #60a5fa);
+      z-index: 10000;
+      width: 0%;
+      transition: width 0.1s;
+    }
+    /* Loader */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+    }
+    body.dark .page-loader { background: #0f172a; }
+    .loader-hidden { opacity: 0; pointer-events: none; }
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--secondary);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      z-index: 999;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+  </style>
+  <style>
+    /* ----- Full CSS included inline for single-file portability ----- */
+    body { font-family: 'Poppins', sans-serif; }
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #0a1f44, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-800);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--secondary); }
+    .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--gray-800); }
+    .dark-toggle { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-800); margin-left: 5px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--secondary), #1d4ed8);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(37,99,235,0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      padding: 10px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+      padding: 30px;
+      margin: 20px 0;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 40px 0;
+      gap: 30px;
+    }
+    .counters { display: flex; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
+    .counter-item h3 { font-size: 2.5rem; color: var(--secondary); }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .footer {
+      background: var(--primary);
+      color: #e2e8f0;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+    .footer a { color: #cbd5e1; text-decoration: none; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 30px; }
+    
+    /* Login / Register / Dashboard styles */
+    .auth-container {
+      max-width: 500px;
+      margin: 40px auto;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-800);
+      font-family: inherit;
+    }
+    .host-badge {
+      background: #fbbf24;
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .alert {
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin: 15px 0;
+    }
+    .alert-error { background: #fee2e2; color: #b91c1c; }
+    .alert-success { background: #d1fae5; color: #065f46; }
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: var(--white); padding: 20px; box-shadow: var(--shadow-md); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .hero { flex-direction: column; }
+    }
+  </style>
 </head>
-
 <body>
+  <div id="progress-bar"></div>
+  <div class="page-loader" id="loader"><i class="fas fa-spinner fa-spin fa-3x" style="color:#2563eb;"></i></div>
+  <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
 
-    <nav>
-        <h2>Insurance Portal</h2>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo" id="logoHome">InsurePro</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" data-page="home" class="nav-link">Home</a>
+      <a href="#" data-page="about" class="nav-link">About</a>
+      <a href="#" data-page="plans" class="nav-link">Plans</a>
+      <a href="#" data-page="calculator" class="nav-link">Calculator</a>
+      <a href="#" data-page="compare" class="nav-link">Compare</a>
+      <a href="#" data-page="blog" class="nav-link">Blog</a>
+      <a href="#" data-page="faq" class="nav-link">FAQ</a>
+      <a href="#" data-page="contact" class="nav-link">Contact</a>
+      <span id="authNavArea">
+        <a href="#" data-page="login" class="nav-link">Login</a>
+      </span>
+      <button class="dark-toggle" id="darkToggle"><i class="fas fa-moon"></i></button>
+    </div>
+    <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+  </nav>
 
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#plans">Plans</a></li>
-            <li><a href="#claim">Claim</a></li>
-        </ul>
-    </nav>
+  <main id="app-container" class="container">
+    <!-- Pages injected dynamically via JS router -->
+  </main>
 
-    <section class="hero">
-        <h1>Protect Your Future Today</h1>
-        <p>Compare and buy insurance plans online.</p>
-        <button onclick="welcome()">Get Started</button>
-    </section>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h3>InsurePro</h3><p>Your trusted insurance partner.</p></div>
+      <div><h4>Quick Links</h4><a href="#" data-page="home">Home</a><br><a href="#" data-page="plans">Plans</a></div>
+      <div><h4>Insurance</h4><a href="#" data-page="health">Health</a><br><a href="#" data-page="life">Life</a></div>
+      <div><p>© 2025 InsurePro. All rights reserved.</p></div>
+    </div>
+  </footer>
 
-    <section class="plans" id="plans">
+  <script>
+    // ----- JavaScript: Router, Dark Mode, Auth (Host/User), UI interactions -----
+    (function() {
+      // ---------- SIMULATED DATABASE ----------
+      const StorageKeys = {
+        USERS: 'insurepro_users',
+        CURRENT_USER: 'insurepro_current_user',
+        POLICIES: 'insurepro_policies'
+      };
 
-        <h2>Insurance Plans</h2>
+      // Default host account
+      const defaultHost = {
+        id: 'host_001',
+        name: 'Admin Host',
+        email: 'host@insurepro.com',
+        password: 'host123',
+        role: 'host',
+        createdAt: new Date().toISOString()
+      };
 
-        <div class="card">
-            <h3>Life Insurance</h3>
-            <p>Coverage up to ₹50 Lakhs.</p>
-        </div>
+      // Initialize storage if not present
+      if (!localStorage.getItem(StorageKeys.USERS)) {
+        localStorage.setItem(StorageKeys.USERS, JSON.stringify([defaultHost]));
+      }
+      if (!localStorage.getItem(StorageKeys.POLICIES)) {
+        localStorage.setItem(StorageKeys.POLICIES, JSON.stringify([]));
+      }
 
-        <div class="card">
-            <h3>Health Insurance</h3>
-            <p>Cashless treatment available.</p>
-        </div>
+      function getUsers() {
+        return JSON.parse(localStorage.getItem(StorageKeys.USERS)) || [];
+      }
+      function saveUsers(users) {
+        localStorage.setItem(StorageKeys.USERS, JSON.stringify(users));
+      }
+      function getCurrentUser() {
+        return JSON.parse(localStorage.getItem(StorageKeys.CURRENT_USER));
+      }
+      function setCurrentUser(user) {
+        localStorage.setItem(StorageKeys.CURRENT_USER, JSON.stringify(user));
+      }
+      function clearCurrentUser() {
+        localStorage.removeItem(StorageKeys.CURRENT_USER);
+      }
+      function getPolicies() {
+        return JSON.parse(localStorage.getItem(StorageKeys.POLICIES)) || [];
+      }
+      function savePolicies(policies) {
+        localStorage.setItem(StorageKeys.POLICIES, JSON.stringify(policies));
+      }
 
-        <div class="card">
-            <h3>Vehicle Insurance</h3>
-            <p>Complete vehicle protection.</p>
-        </div>
+      // Page templates
+      const pages = {
+        home: `
+          <div class="page active" id="home-page">
+            <div class="hero">
+              <div style="flex:1;">
+                <h1 style="font-size:3rem;">Secure Your Future <span style="color:var(--secondary);">Today</span></h1>
+                <p>Compare and buy insurance plans instantly. Trusted by thousands.</p>
+                <div class="counters">
+                  <div class="counter-item"><h3 class="count" data-target="15000">0</h3><p>Happy Customers</p></div>
+                  <div class="counter-item"><h3 class="count" data-target="9850">0</h3><p>Claims Settled</p></div>
+                </div>
+                <button class="btn-primary" data-page="calculator">Get Quote</button>
+                <button class="btn-outline" data-page="compare">Compare Plans</button>
+              </div>
+              <div style="flex:1; text-align:center;"><i class="fas fa-shield-haltered fa-10x" style="color:var(--secondary); opacity:0.8;"></i></div>
+            </div>
+            <div class="glass-card"><h2>Why Choose Us</h2><p>Instant claims, 24/7 support, AI-driven recommendations, trusted by millions.</p></div>
+          </div>`,
+        about: `<div class="page active"><h2>About InsurePro</h2><p>Modern insurance tech company leveraging AI to provide seamless coverage.</p></div>`,
+        plans: `<div class="page active"><h2>Insurance Plans</h2><div class="glass-card">Monthly / Yearly plans with family cover. Health, Life, Auto, Travel.</div></div>`,
+        calculator: `
+          <div class="page active"><h2>Premium Calculator</h2>
+          <div class="glass-card"><input id="age" placeholder="Age" type="number" value="30"><select id="type"><option>Health</option><option>Life</option></select>
+          <button class="btn-primary" onclick="calcPremium()">Calculate</button><p id="premiumResult" style="margin-top:15px; font-weight:600;"></p></div></div>`,
+        compare: `<div class="page active"><h2>Compare Policies</h2><div class="glass-card"><table style="width:100%"><tr><th>Company</th><th>Premium</th></tr><tr><td>InsurePro</td><td>$299</td></tr><tr><td>SafeGuard</td><td>$349</td></tr></table></div></div>`,
+        blog: `<div class="page active"><h2>Blog</h2><div class="glass-card">Latest insurance tips & news.</div></div>`,
+        faq: `<div class="page active"><h2>FAQ</h2><div class="glass-card">Accordion FAQ here.</div></div>`,
+        contact: `<div class="page active"><h2>Contact Us</h2><form id="contactForm"><input placeholder="Name" style="width:100%; padding:12px; margin-bottom:15px;"><button class="btn-primary">Send</button></form></div>`,
+        error404: `<div class="page active"><h2>404 - Page Not Found</h2></div>`,
+        
+        // LOGIN PAGE
+        login: `
+          <div class="page active">
+            <div class="auth-container glass-card">
+              <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+              <div id="loginMessage"></div>
+              <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="host@insurepro.com"></div>
+              <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="host123"></div>
+              <button class="btn-primary" id="loginBtn" style="width:100%">Login</button>
+              <p style="margin-top:15px;">Don't have an account? <a href="#" data-page="register" style="color:var(--secondary);">Register</a></p>
+              <p style="font-size:0.8rem; margin-top:10px; color:gray;">Demo host: host@insurepro.com / host123</p>
+            </div>
+          </div>`,
+        
+        // REGISTER PAGE (User registration)
+        register: `
+          <div class="page active">
+            <div class="auth-container glass-card">
+              <h2><i class="fas fa-user-plus"></i> Register</h2>
+              <div id="registerMessage"></div>
+              <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="John Doe"></div>
+              <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="user@example.com"></div>
+              <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Min 6 characters"></div>
+              <button class="btn-primary" id="registerBtn" style="width:100%">Create Account</button>
+              <p style="margin-top:15px;">Already registered? <a href="#" data-page="login" style="color:var(--secondary);">Login</a></p>
+            </div>
+          </div>`,
+        
+        // DASHBOARD (User view)
+        dashboard: `
+          <div class="page active">
+            <h2><i class="fas fa-tachometer-alt"></i> My Dashboard</h2>
+            <div class="dashboard-stats">
+              <div class="glass-card"><h3>Active Policies</h3><p id="policyCount">0</p></div>
+              <div class="glass-card"><h3>Claims</h3><p>0 pending</p></div>
+            </div>
+            <div class="glass-card"><h3>My Policies</h3><div id="userPoliciesList">No policies yet.</div></div>
+          </div>`,
+        
+        // HOST DASHBOARD (Admin features)
+        hostDashboard: `
+          <div class="page active">
+            <h2><i class="fas fa-crown"></i> Host Dashboard <span class="host-badge">ADMIN</span></h2>
+            <div class="dashboard-stats">
+              <div class="glass-card"><h3>Total Users</h3><p id="totalUsers">0</p></div>
+              <div class="glass-card"><h3>Total Policies</h3><p id="totalPolicies">0</p></div>
+            </div>
+            <div class="glass-card">
+              <h3>Manage Users</h3>
+              <div id="hostUserList"></div>
+            </div>
+            <div class="glass-card" style="margin-top:20px;">
+              <h3>Add Policy for User</h3>
+              <div class="form-group"><input id="hostUserEmail" placeholder="User email" style="width:100%; padding:10px;"></div>
+              <div class="form-group"><input id="hostPolicyName" placeholder="Policy name (e.g., Health Plus)" style="width:100%; padding:10px;"></div>
+              <button class="btn-primary" id="hostAddPolicyBtn">Assign Policy</button>
+              <div id="hostPolicyMsg" style="margin-top:10px;"></div>
+            </div>
+          </div>`,
+        
+        profile: `<div class="page active"><h2>User Profile</h2><div class="glass-card" id="profileInfo"></div></div>`
+      };
 
-    </section>
-
-    <section class="claim" id="claim">
-
-        <h2>File Insurance Claim</h2>
-
-        <form id="claimForm">
-            <input type="text" id="name" placeholder="Full Name">
-
-            <input type="text" id="policy"
-            placeholder="Policy Number">
-
-            <textarea id="reason"
-            placeholder="Claim Reason"></textarea>
-
-            <button type="submit">Submit Claim</button>
-        </form>
-
-        <h3 id="message"></h3>
-
-    </section>
-
-    <footer>
-        © 2026 Online Insurance Portal
-    </footer>
-
-    <script>
-
-        function welcome(){
-            alert("Welcome to Online Insurance Portal");
-        }
-
-        document.getElementById("claimForm")
-        .addEventListener("submit", function(e){
-
+      const appContainer = document.getElementById('app-container');
+      const navLinksContainer = document.getElementById('navLinks');
+      
+      function updateAuthUI() {
+        const currentUser = getCurrentUser();
+        const authArea = document.getElementById('authNavArea');
+        if (!authArea) return;
+        
+        if (currentUser) {
+          const roleBadge = currentUser.role === 'host' ? '<span class="host-badge">HOST</span>' : '';
+          authArea.innerHTML = `
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span>${currentUser.name} ${roleBadge}</span>
+              <a href="#" data-page="${currentUser.role === 'host' ? 'hostDashboard' : 'dashboard'}" class="nav-link">Dashboard</a>
+              <a href="#" id="logoutLink" class="nav-link" style="color:var(--danger);">Logout</a>
+            </span>
+          `;
+          document.getElementById('logoutLink')?.addEventListener('click', (e) => {
             e.preventDefault();
+            clearCurrentUser();
+            navigateTo('home');
+            updateAuthUI();
+          });
+        } else {
+          authArea.innerHTML = `<a href="#" data-page="login" class="nav-link">Login</a>`;
+        }
+      }
 
-            let name =
-            document.getElementById("name").value;
-
-            let policy =
-            document.getElementById("policy").value;
-
-            if(name === "" || policy === ""){
-                document.getElementById("message").innerHTML =
-                "Please fill all fields.";
-            }
-            else{
-                document.getElementById("message").innerHTML =
-                "Claim submitted successfully.";
-            }
+      function loadPage(page) {
+        if (!pages[page]) page = 'error404';
+        appContainer.innerHTML = pages[page];
+        window.scrollTo({top:0, behavior:'smooth'});
+        
+        // Post-load actions
+        if (page === 'home') animateCounters();
+        if (page === 'login') attachLoginEvents();
+        if (page === 'register') attachRegisterEvents();
+        if (page === 'dashboard') loadUserDashboard();
+        if (page === 'hostDashboard') loadHostDashboard();
+        if (page === 'profile') loadProfile();
+        
+        // Re-bind any internal links
+        document.querySelectorAll('[data-page]').forEach(el => {
+          if (!el.hasAttribute('data-bound')) {
+            el.setAttribute('data-bound', 'true');
+            el.addEventListener('click', function(e) {
+              e.preventDefault();
+              navigateTo(this.getAttribute('data-page'));
+            });
+          }
         });
+      }
 
-    </script>
+      window.navigateTo = function(page) {
+        loadPage(page);
+        if (navLinksContainer.classList.contains('open')) navLinksContainer.classList.remove('open');
+      };
 
+      // Navigation listeners
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = link.getAttribute('data-page');
+          navigateTo(page);
+        });
+      });
+      
+      document.getElementById('logoHome')?.addEventListener('click', () => navigateTo('home'));
+      document.getElementById('hamburger').addEventListener('click', () => navLinksContainer.classList.toggle('open'));
+
+      // Auth functions
+      function attachLoginEvents() {
+        const btn = document.getElementById('loginBtn');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            const msgDiv = document.getElementById('loginMessage');
+            
+            if (user) {
+              setCurrentUser(user);
+              msgDiv.innerHTML = '<div class="alert alert-success">Login successful!</div>';
+              updateAuthUI();
+              setTimeout(() => {
+                navigateTo(user.role === 'host' ? 'hostDashboard' : 'dashboard');
+              }, 500);
+            } else {
+              msgDiv.innerHTML = '<div class="alert alert-error">Invalid credentials.</div>';
+            }
+          });
+        }
+      }
+
+      function attachRegisterEvents() {
+        const btn = document.getElementById('registerBtn');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const msgDiv = document.getElementById('registerMessage');
+            
+            if (!name || !email || password.length < 6) {
+              msgDiv.innerHTML = '<div class="alert alert-error">Please fill all fields (password min 6 chars).</div>';
+              return;
+            }
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+              msgDiv.innerHTML = '<div class="alert alert-error">Email already registered.</div>';
+              return;
+            }
+            const newUser = {
+              id: 'user_' + Date.now(),
+              name,
+              email,
+              password,
+              role: 'user',
+              createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            saveUsers(users);
+            msgDiv.innerHTML = '<div class="alert alert-success">Account created! You can now login.</div>';
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+          });
+        }
+      }
+
+      function loadUserDashboard() {
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role === 'host') {
+          navigateTo('login');
+          return;
+        }
+        const policies = getPolicies().filter(p => p.userId === currentUser.id);
+        document.getElementById('policyCount').innerText = policies.length;
+        const listDiv = document.getElementById('userPoliciesList');
+        if (policies.length === 0) {
+          listDiv.innerHTML = '<p>No policies assigned yet.</p>';
+        } else {
+          listDiv.innerHTML = policies.map(p => `<p><i class="fas fa-shield-alt"></i> ${p.name} (Added by host)</p>`).join('');
+        }
+      }
+
+      function loadHostDashboard() {
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role !== 'host') {
+          navigateTo('login');
+          return;
+        }
+        const users = getUsers();
+        const policies = getPolicies();
+        document.getElementById('totalUsers').innerText = users.length;
+        document.getElementById('totalPolicies').innerText = policies.length;
+        
+        const userListDiv = document.getElementById('hostUserList');
+        userListDiv.innerHTML = users.map(u => `
+          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--gray-200);">
+            <span>${u.name} (${u.email}) <span style="color:var(--secondary);">${u.role}</span></span>
+          </div>
+        `).join('');
+        
+        document.getElementById('hostAddPolicyBtn')?.addEventListener('click', () => {
+          const email = document.getElementById('hostUserEmail').value.trim();
+          const policyName = document.getElementById('hostPolicyName').value.trim();
+          const msg = document.getElementById('hostPolicyMsg');
+          const targetUser = users.find(u => u.email === email && u.role === 'user');
+          if (!targetUser) {
+            msg.innerHTML = '<div class="alert alert-error">User not found.</div>';
+            return;
+          }
+          const policies = getPolicies();
+          policies.push({ id: 'pol_' + Date.now(), userId: targetUser.id, name: policyName, createdAt: new Date().toISOString() });
+          savePolicies(policies);
+          msg.innerHTML = '<div class="alert alert-success">Policy assigned.</div>';
+          loadHostDashboard(); // refresh
+        });
+      }
+
+      function loadProfile() {
+        const user = getCurrentUser();
+        const div = document.getElementById('profileInfo');
+        if (user && div) {
+          div.innerHTML = `<p><strong>Name:</strong> ${user.name}</p><p><strong>Email:</strong> ${user.email}</p><p><strong>Role:</strong> ${user.role}</p>`;
+        }
+      }
+
+      window.calcPremium = function() {
+        const age = document.getElementById('age')?.value || 30;
+        const type = document.getElementById('type')?.value || 'Health';
+        const premium = age * 15 + (type==='Life'? 200:100);
+        const resultEl = document.getElementById('premiumResult');
+        if(resultEl) resultEl.innerText = `Estimated Premium: $${premium}`;
+      };
+
+      function animateCounters() {
+        document.querySelectorAll('.count').forEach(counter => {
+          const target = +counter.getAttribute('data-target');
+          const increment = target / 100;
+          const updateCounter = () => {
+            const current = +counter.innerText;
+            if(current < target) {
+              counter.innerText = Math.ceil(current + increment);
+              setTimeout(updateCounter, 20);
+            } else counter.innerText = target;
+          };
+          updateCounter();
+        });
+      }
+
+      // Dark mode toggle
+      const darkToggle = document.getElementById('darkToggle');
+      darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        darkToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      });
+
+      // Back to top & progress
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const scrolled = (scrollTop / docHeight) * 100;
+        document.getElementById('progress-bar').style.width = scrolled + '%';
+        backToTop.classList.toggle('show', scrollTop > 300);
+      });
+      backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+      // Loader
+      window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loader').classList.add('loader-hidden'), 400);
+      });
+
+      // Init
+      updateAuthUI();
+      loadPage('home');
+    })();
+  </script>
 </body>
 </html>
